@@ -1,0 +1,1346 @@
+{
+  "info": {
+    "_postman_id": "c698ca36-f8ba-4fd2-99fc-46b877455b57",
+    "name": "Stocky - Assignment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "32600976"
+  },
+  "item": [
+    {
+      "name": "/api/v1/users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "201 created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test User\",\r\n  \"email\": \"testuser@example.com\",\r\n  \"phone_number\": \"9876543210\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 05:29:28 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "182"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"id\": 13,\n    \"name\": \"Test User\",\n    \"email\": \"testuser@example.com\",\n    \"phone_number\": \"9876543210\",\n    \"created_at\": \"2026-12-17T10:59:28.444697+05:30\"\n  },\n  \"message\": \"user created successfully\"\n}"
+        },
+        {
+          "name": "400 Bad Request - phone",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test User error\",\r\n  \"email\": \"testusererror@example.com\",\r\n  \"phone_number\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 05:31:22 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "55"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"validation failed: phone number is required\"\n}"
+        },
+        {
+          "name": "400 Bad Request - email",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test User error\",\r\n  \"email\": \"\",\r\n  \"phone_number\": \"9876543210\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 05:31:52 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "48"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"validation failed: email is required\"\n}"
+        },
+        {
+          "name": "400 Bad Request - Name",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"\",\r\n  \"email\": \"testusererror@example.com\",\r\n  \"phone_number\": \"9876543210\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 05:32:07 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "47"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"validation failed: name is required\"\n}"
+        },
+        {
+          "name": "409 conflict - same data",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test User\",\r\n  \"email\": \"testuser@example.com\",\r\n  \"phone_number\": \"9876543210\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 05:32:33 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "48"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"email or phone number already exists\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "/api/v1/reward",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"user_id\": 13,\r\n  \"stock_symbol\": \"RELIANCE\",\r\n  \"quantity\": 6,\r\n  \"reward_reason\": \"REFERRAL\",\r\n  \"idempotency_key\": \"550e8400-e29b-41d4-a715-446655880013\",\r\n  \"rewarded_at\": \"2026-12-17T10:00:00Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/reward",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "reward"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 05:49:57 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "315"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"id\": 15,\n    \"user_id\": 13,\n    \"stock_symbol\": \"RELIANCE\",\n    \"quantity\": 6,\n    \"stock_price_inr\": 1500,\n    \"reward_reason\": \"REFERRAL\",\n    \"idempotency_key\": \"550e8400-e29b-41d4-a715-446655880013\",\n    \"rewarded_at\": \"2026-12-17T11:19:57.8224211+05:30\",\n    \"created_at\": \"2026-12-17T11:19:57.822675+05:30\"\n  },\n  \"message\": \"reward created successfully\"\n}"
+        },
+        {
+          "name": "409 - conflict",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"user_id\": 13,\r\n  \"stock_symbol\": \"RELIANCE\",\r\n  \"quantity\": 7,\r\n  \"reward_reason\": \"REFERRAL\",\r\n  \"idempotency_key\": \"550e8400-e29b-41d4-a716-446655880013\",\r\n  \"rewarded_at\": \"2026-12-17T10:00:00Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/reward",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "reward"
+              ]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:00:41 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "67"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"resource already exists: idempotency key already exists\"\n}"
+        },
+        {
+          "name": "400 Bad Request - stock symbol empty",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"user_id\": 13,\r\n  \"stock_symbol\": \"\",\r\n  \"quantity\": 5,\r\n  \"reward_reason\": \"REFERRAL\",\r\n  \"idempotency_key\": \"550e8400-e29b-41d4-a716-446655880101\",\r\n  \"rewarded_at\": \"2026-12-17T10:00:00Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/reward",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "reward"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:09:15 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "55"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"validation failed: stock symbol is required\"\n}"
+        },
+        {
+          "name": "400 Bad Request - reward reason empty",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"user_id\": 13,\r\n  \"stock_symbol\": \"RELIANCE\",\r\n  \"quantity\": 5,\r\n  \"reward_reason\": \"\",\r\n  \"idempotency_key\": \"550e8400-e29b-41d4-a716-446655880102\",\r\n  \"rewarded_at\": \"2026-12-17T10:00:00Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/reward",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "reward"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:10:11 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "56"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"validation failed: reward reason is required\"\n}"
+        },
+        {
+          "name": "404 not found - invalid user id",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"user_id\": 99999,\r\n  \"stock_symbol\": \"RELIANCE\",\r\n  \"quantity\": 5,\r\n  \"reward_reason\": \"REFERRAL\",\r\n  \"idempotency_key\": \"550e8400-e29b-41d4-a716-446655880103\",\r\n  \"rewarded_at\": \"2026-12-17T10:00:00Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/reward",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "reward"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:16:39 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "46"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"resource not found: user not found\"\n}"
+        },
+        {
+          "name": "500  - invalid stock",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"user_id\": 13,\r\n  \"stock_symbol\": \"INVALID_STOCK\",\r\n  \"quantity\": 5,\r\n  \"reward_reason\": \"REFERRAL\",\r\n  \"idempotency_key\": \"550e8400-e29b-41d4-a716-446655880105\",\r\n  \"rewarded_at\": \"2026-12-17T10:00:00Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/reward",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "reward"
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:32:15 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "69"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"failed to retrieve stock price: stock price not available\"\n}"
+        },
+        {
+          "name": "201 Created - new stock",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"user_id\": 13,\r\n  \"stock_symbol\": \"TCS\",\r\n  \"quantity\": 2,\r\n  \"reward_reason\": \"REFERRAL\",\r\n  \"idempotency_key\": \"550e8400-e29b-41d4-a716-446655880106\",\r\n  \"rewarded_at\": \"2026-12-17T10:00:00Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/reward",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "reward"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:34:39 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "310"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"id\": 20,\n    \"user_id\": 13,\n    \"stock_symbol\": \"TCS\",\n    \"quantity\": 2,\n    \"stock_price_inr\": 3500,\n    \"reward_reason\": \"REFERRAL\",\n    \"idempotency_key\": \"550e8400-e29b-41d4-a716-446655880106\",\n    \"rewarded_at\": \"2026-12-17T12:04:37.9566124+05:30\",\n    \"created_at\": \"2026-12-17T12:04:37.956994+05:30\"\n  },\n  \"message\": \"reward created successfully\"\n}"
+        },
+        {
+          "name": "201 created - new stock",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"user_id\": 13,\r\n  \"stock_symbol\": \"INFY\",\r\n  \"quantity\": 3,\r\n  \"reward_reason\": \"REFERRAL\",\r\n  \"idempotency_key\": \"550e8400-e29b-41d4-a716-446655880108\",\r\n  \"rewarded_at\": \"2026-12-17T10:00:00Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/reward",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "reward"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:36:37 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "311"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"id\": 21,\n    \"user_id\": 13,\n    \"stock_symbol\": \"INFY\",\n    \"quantity\": 3,\n    \"stock_price_inr\": 1800,\n    \"reward_reason\": \"REFERRAL\",\n    \"idempotency_key\": \"550e8400-e29b-41d4-a716-446655880108\",\n    \"rewarded_at\": \"2026-12-17T12:06:37.1271828+05:30\",\n    \"created_at\": \"2026-12-17T12:06:37.127338+05:30\"\n  },\n  \"message\": \"reward created successfully\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "api/v1/today-stocks/:userid",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "200 ok",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/today-stocks/13",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "today-stocks",
+                "13"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:44:58 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "125"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": [\n    {\n      \"stock_symbol\": \"INFY\",\n      \"quantity\": 3\n    },\n    {\n      \"stock_symbol\": \"RELIANCE\",\n      \"quantity\": 11\n    },\n    {\n      \"stock_symbol\": \"TCS\",\n      \"quantity\": 2\n    }\n  ]\n}"
+        },
+        {
+          "name": "400 Bad request",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/today-stocks/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "today-stocks",
+                "abc"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:45:48 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "27"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"invalid user ID\"\n}"
+        },
+        {
+          "name": "200 - empty data",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/today-stocks/15",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "today-stocks",
+                "15"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:52:35 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "11"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": []\n}"
+        },
+        {
+          "name": "404 not found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/today-stocks/55",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "today-stocks",
+                "55"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:53:34 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "46"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"resource not found: user not found\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "api/v1/historical-inr/:userid",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "200 ok",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/historical-inr/13",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "historical-inr",
+                "13"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 06:59:51 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "70"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": [\n    {\n      \"date\": \"2026-12-16T00:00:00Z\",\n      \"historical_value_inr\": 5400\n    }\n  ]\n}"
+        },
+        {
+          "name": "400 bad request",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/historical-inr/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "historical-inr",
+                "abc"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:00:31 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "27"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"invalid user ID\"\n}"
+        },
+        {
+          "name": "404 not found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/historical-inr/99999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "historical-inr",
+                "99999"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:01:24 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "46"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"resource not found: user not found\"\n}"
+        },
+        {
+          "name": "200 empty data",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/historical-inr/15",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "historical-inr",
+                "15"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:02:10 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "11"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "/api/v1/stats/:userid",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "200 ok",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/stats/13",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "stats",
+                "13"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:03:25 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "146"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"today_rewards\": [\n      {\n        \"stock_symbol\": \"RELIANCE\",\n        \"total_quantity\": 11\n      },\n      {\n        \"stock_symbol\": \"TCS\",\n        \"total_quantity\": 2\n      }\n    ],\n    \"portfolio_value_inr\": 28900\n  }\n}"
+        },
+        {
+          "name": "400 bad request",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/stats/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "stats",
+                "abc"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:05:05 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "27"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"invalid user ID\"\n}"
+        },
+        {
+          "name": "404 not found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/stats/9999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "stats",
+                "9999"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:28:27 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "46"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"resource not found: user not found\"\n}"
+        },
+        {
+          "name": "200 empty data",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/stats/15",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "stats",
+                "15"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:29:04 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "53"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"today_rewards\": [],\n    \"portfolio_value_inr\": 0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "/api/v1/portfolio/:userid",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "200 ok",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/portfolio/13",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "portfolio",
+                "13"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:31:00 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "201"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": [\n    {\n      \"stock_symbol\": \"INFY\",\n      \"quantity\": 3,\n      \"current_value_inr\": 5400\n    },\n    {\n      \"stock_symbol\": \"RELIANCE\",\n      \"quantity\": 11,\n      \"current_value_inr\": 16500\n    },\n    {\n      \"stock_symbol\": \"TCS\",\n      \"quantity\": 2,\n      \"current_value_inr\": 7000\n    }\n  ]\n}"
+        },
+        {
+          "name": "400 bad request",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/portfolio/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "portfolio",
+                "abc"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:31:55 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "27"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"invalid user ID\"\n}"
+        },
+        {
+          "name": "404 not found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/portfolio/9999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "portfolio",
+                "9999"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:36:31 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "46"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"resource not found: user not found\"\n}"
+        },
+        {
+          "name": "200 empty data",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/portfolio/15",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "portfolio",
+                "15"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 07:36:52 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "11"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": []\n}"
+        }
+      ]
+    }
+  ]
+}
